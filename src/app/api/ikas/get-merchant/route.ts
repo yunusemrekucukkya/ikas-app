@@ -3,6 +3,7 @@ import { getIkas } from '@/helpers/api-helpers';
 import { getUserFromRequest } from '@/lib/auth-helpers';
 import { AuthTokenManager } from '@/models/auth-token/manager';
 import { NextRequest, NextResponse } from 'next/server';
+import {registerWebhook} from "@/app/api/ikas/get-merchant/register-webhook";
 
 export type GetMerchantApiResponse = {
   merchantInfo?: GetMerchantQueryData;
@@ -30,6 +31,10 @@ export async function GET(request: NextRequest,) {
       // Auth token not found for the user
       return NextResponse.json({ error: { statusCode: 404, message: 'Auth token not found' } }, { status: 404 });
     }
+
+
+    /*await registerWebhook(authToken)*/
+
 
     // Initialize Ikas API client with the auth token
     const ikasClient = getIkas(authToken);

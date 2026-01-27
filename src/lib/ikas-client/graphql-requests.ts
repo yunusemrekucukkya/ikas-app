@@ -87,3 +87,67 @@ export const LIST_ORDER = gql`
     }
   }
 `;
+
+export const LIST_PRODUCT = gql`
+  query ListProducts($pagination: PaginationInput) {
+  listProduct(pagination: $pagination) {
+    hasNext
+    limit
+    count
+    data {
+      id
+      name
+      totalStock
+      description
+      maxQuantityPerCart
+      brand {
+        name
+      }
+      categories {
+        name
+      }
+      metaData {
+        slug
+      }
+      variants {
+        id
+        isActive
+        sellIfOutOfStock
+        images {
+          fileName
+          imageId
+          isMain
+          isVideo
+          order
+        }
+        prices {
+          sellPrice
+          discountPrice
+        }
+        stocks {
+          productId
+          variantId
+          stockCount
+        }
+        variantValues {
+          variantTypeName
+          variantValueName
+        }
+      }
+    }
+    
+  }
+}
+`;
+
+export const SAVE_WEBHOOKS = gql`
+  mutation SaveWebhooks($input: WebhookInput!) {
+    saveWebhooks(input: $input) {
+      id
+      endpoint
+      scope
+      createdAt
+      deleted
+    }
+  }
+`;

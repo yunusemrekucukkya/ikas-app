@@ -577,7 +577,7 @@ All translation keys are centrally managed in `/src/lib/i18n.ts`. Key naming con
 - `/src/lib/api-requests.ts` - Frontend-backend API bridge with `getOrder` method
 - `/src/helpers/token-helpers.ts` - App bridge token helpers
 - `/src/components/ui/card.tsx` - UI card component
-- `/src/components/Loading/index.tsx` - Loading spinner component
+- `/src/components/Loading/page.tsx` - Loading spinner component
 - `/src/lib/auth-helpers.ts` - JWT token authentication helpers
 - `/src/lib/i18n.ts` - Internationalization helper with translations
 
@@ -595,7 +595,7 @@ All translation keys are centrally managed in `/src/lib/i18n.ts`. Key naming con
 - `/src/lib/api-requests.ts` - Frontend-backend API bridge with `getOrder` method
 - `/src/helpers/token-helpers.ts` - App bridge token helpers
 - `/src/components/ui/card.tsx` - UI card component
-- `/src/components/Loading/index.tsx` - Loading spinner component
+- `/src/components/Loading/page.tsx` - Loading spinner component
 - `/src/lib/auth-helpers.ts` - JWT token authentication helpers
 - `/src/lib/i18n.ts` - Internationalization helper with translations
 

@@ -1,6 +1,6 @@
 import { BaseGraphQLAPIClient, BaseGraphQLAPIClientOptions, APIResult } from '@ikas/admin-api-client';
 
-// Enum type aliases
+
 export type OrderStatusEnum = string;
 export type OrderPaymentStatusEnum = string;
 export type OrderPackageStatusEnum = string;
@@ -10,6 +10,12 @@ export type StringFilterInput = {
   in?: Array<string>;
   ne?: string;
   nin?: Array<string>;
+}
+
+export type WebhookInput = {
+  endpoint: string;
+  salesChannelIds?: Array<string>;
+  scopes: Array<string>;
 }
 
 export type GetMerchantQueryVariables = {}
@@ -106,6 +112,85 @@ export type ListOrderQueryData = {
 
 export interface ListOrderQuery {
   listOrder: ListOrderQueryData;
+}
+
+
+export type PaginationInput = {
+  limit?: number;
+  page?: number;
+}
+
+export type ListProductsQueryVariables = {
+  pagination?: PaginationInput;
+}
+
+export type ListProductQueryData = {
+  hasNext: boolean;
+  limit: number;
+  count: number;
+  data: Array<{
+    id: string;
+    name: string;
+    totalStock?: number;
+    description?: string;
+    maxQuantityPerCart?: number;
+    brand?: {
+      name: string;
+    };
+    categories?: Array<{
+      name: string;
+    }>;
+    metaData?: {
+      slug: string;
+    };
+    variants: Array<{
+      id: string;
+      isActive: boolean;
+      sellIfOutOfStock?: boolean;
+      images?: Array<{
+        fileName?: string;
+        imageId?: string;
+        isMain: boolean;
+        isVideo?: boolean;
+        order: number;
+      }>;
+      prices: Array<{
+        sellPrice: number;
+        discountPrice?: number;
+      }>;
+      stocks?: Array<{
+        productId: string;
+        variantId: string;
+        stockCount: number;
+      }>;
+      variantValues?: Array<{
+        variantTypeName: string;
+        variantValueName: string;
+      }>;
+    }>;
+  }>;
+}
+
+export interface ListProductsQuery {
+  listProduct: ListProductQueryData;
+}
+
+
+
+export type SaveWebhooksMutationVariables = {
+  input: WebhookInput;
+}
+
+export type SaveWebhooksMutationData = Array<{
+  id: string;
+  endpoint: string;
+  scope: string;
+  createdAt?: number;
+  deleted: boolean;
+}>
+
+export interface SaveWebhooksMutation {
+  saveWebhooks: SaveWebhooksMutationData;
 }
 
 export class GeneratedQueries {
@@ -211,13 +296,96 @@ export class GeneratedQueries {
 `;
     return this.client.query<Partial<ListOrderQuery>>({ query, variables });
   }
+
+  async listProduct(variables: ListProductsQueryVariables): Promise<APIResult<Partial<ListProductsQuery>>> {
+    const query = `
+  query ListProducts($pagination: PaginationInput) {
+  listProduct(pagination: $pagination) {
+    hasNext
+    limit
+    count
+    data {
+      id
+      name
+      totalStock
+      description
+      maxQuantityPerCart
+      brand {
+        name
+      }
+      categories {
+        name
+      }
+      metaData {
+        slug
+      }
+      variants {
+        id
+        isActive
+        sellIfOutOfStock
+        images {
+          fileName
+          imageId
+          isMain
+          isVideo
+          order
+        }
+        prices {
+          sellPrice
+          discountPrice
+        }
+        stocks {
+          productId
+          variantId
+          stockCount
+        }
+        variantValues {
+          variantTypeName
+          variantValueName
+        }
+      }
+    }
+    
+  }
+}
+`;
+    return this.client.query<Partial<ListProductsQuery>>({ query, variables });
+  }
+}
+
+
+
+
+export class GeneratedMutations {
+  client: BaseGraphQLAPIClient<any>;
+
+  constructor(client: BaseGraphQLAPIClient<any>) {
+    this.client = client;
+  }
+
+  async saveWebhooks(variables: SaveWebhooksMutationVariables): Promise<APIResult<Partial<SaveWebhooksMutation>>> {
+    const mutation = `
+  mutation SaveWebhooks($input: WebhookInput!) {
+    saveWebhooks(input: $input) {
+      id
+      endpoint
+      scope
+      createdAt
+      deleted
+    }
+  }
+`;
+    return this.client.mutate<Partial<SaveWebhooksMutation>>({ mutation, variables });
+  }
 }
 
 export class ikasAdminGraphQLAPIClient<TokenData> extends BaseGraphQLAPIClient<TokenData> {
   queries: GeneratedQueries;
+  mutations: GeneratedMutations;
 
   constructor(options: BaseGraphQLAPIClientOptions<TokenData>) {
     super(options);
     this.queries = new GeneratedQueries(this);
+    this.mutations = new GeneratedMutations(this);
   }
 }

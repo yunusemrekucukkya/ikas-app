@@ -39,7 +39,7 @@ src/
 │  └─ hooks/use-base-home-page.ts        # Auth/bootstrap logic
 │
 ├─ components/
-│  ├─ home-page/index.tsx                # Simple authenticated UI
+│  ├─ home-page/page.tsx                # Simple authenticated UI
 │  └─ ui/*                               # shadcn/ui components
 │
 ├─ globals/
