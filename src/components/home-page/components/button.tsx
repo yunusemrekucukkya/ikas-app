@@ -5,7 +5,7 @@ export const Button = ({ token, storeName }: { token: string, storeName: string 
 
     async function fetchProducts() {
         try {
-            const res: any = await ApiRequests.ikas.getProduct(token);
+            const res: any = await ApiRequests.ikas.listProduct(token);
             const products: any = res.data.data;
 
             if (res.status === 200) {

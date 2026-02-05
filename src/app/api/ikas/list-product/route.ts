@@ -4,7 +4,7 @@ import { getUserFromRequest } from '@/lib/auth-helpers';
 import { AuthTokenManager } from '@/models/auth-token/manager';
 import { NextRequest, NextResponse } from 'next/server';
 
-export type GetProductApiResponse = {
+export type ListProductApiResponse = {
     product?: ListProductQueryData;
 };
 

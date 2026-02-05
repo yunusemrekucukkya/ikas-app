@@ -140,6 +140,23 @@ export const LIST_PRODUCT = gql`
 }
 `;
 
+
+export const LIST_STOREFRONT = gql`
+  query Domains {
+  listStorefront {
+    domains {
+      isDefault
+      name
+      redirectDomainName
+      createdAt
+      updatedAt
+      merchantDomainId
+      id
+      deleted
+    }
+  }
+`;
+
 export const SAVE_WEBHOOKS = gql`
   mutation SaveWebhooks($input: WebhookInput!) {
     saveWebhooks(input: $input) {

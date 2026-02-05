@@ -10,6 +10,11 @@ export const config = {
     clientId: process.env.NEXT_PUBLIC_CLIENT_ID,
     clientSecret: process.env.CLIENT_SECRET,
     redirectUri: `${process.env.NEXT_PUBLIC_DEPLOY_URL}/api/oauth/callback/ikas`,
+  },
+
+  domain: {
+    client : process.env.NEXT_PUBLIC_Domain_Client,
+    server : process.env.NEXT_PUBLIC_Domain_Server
   }
 };
 

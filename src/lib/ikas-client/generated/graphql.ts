@@ -176,6 +176,31 @@ export interface ListProductsQuery {
 }
 
 
+export type ListStorefrontQueryData = {
+  id: string;
+  createdAt: number;
+  deleted: boolean;
+  token: string;
+  domains: {
+    isDefault:boolean,
+    name:string,
+    redirectDomainName:string,
+    createdAt:number,
+    updatedAt:number,
+    merchantDomainId:string,
+    id:string,
+    deleted:boolean
+  }[];
+}
+
+export interface ListStorefrontQuery {
+  listStorefront: ListStorefrontQueryData;
+}
+
+
+
+
+
 
 export type SaveWebhooksMutationVariables = {
   input: WebhookInput;
@@ -350,6 +375,35 @@ export class GeneratedQueries {
 }
 `;
     return this.client.query<Partial<ListProductsQuery>>({ query, variables });
+  }
+
+
+  async listStorefront(): Promise<APIResult<Partial<ListStorefrontQuery>>> {
+    const query = `
+  query Domains {
+  listStorefront {
+    domains {
+      isDefault
+      name
+      redirectDomainName
+      createdAt
+      updatedAt
+      merchantDomainId
+      id
+      deleted
+    }
+    createdAt
+    deleted
+    emailSettingsId
+    id
+    indexPageSeoSettings {
+      id
+    }
+    token
+  }
+  }
+`;
+    return this.client.query<Partial<ListStorefrontQuery>>({ query });
   }
 }
 

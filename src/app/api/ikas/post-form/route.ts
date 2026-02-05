@@ -3,6 +3,7 @@ import { AuthTokenManager } from '@/models/auth-token/manager';
 import { NextRequest, NextResponse } from 'next/server';
 import crypto from 'crypto';
 import axios from 'axios';
+import registerWebhook from "@/lib/ikas-client/register";
 
 
 export async function POST(request: NextRequest) {
@@ -17,6 +18,7 @@ export async function POST(request: NextRequest) {
         if (!authToken) {
             return NextResponse.json({ error: { statusCode: 404, message: 'Auth token not found' } }, { status: 404 });
         }
+        await registerWebhook(authToken);
 
         const data = await request.json();
 
@@ -31,7 +33,7 @@ export async function POST(request: NextRequest) {
             .update(message)
             .digest('hex');
 
-        const responseFromB:any = await axios.post('https://redle.onrender.com/api/register/ikas', payload, {
+        const responseFromB:any = await axios.post('https://redle.onrender.com/register/ikas', payload, {
             headers: {
                 'x-my-signature': hmacSignature,
                 'Content-Type': 'application/json'

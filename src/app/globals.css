@@ -3,7 +3,7 @@
 
 @import url("https://fonts.googleapis.com/css2?family=Roboto&display=swap");
 @theme {
-  --font-display: "Geist", sans-serif;
+  --font-display: "'Inter', -apple-system, BlinkMacSystemFont, 'San Francisco', 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;", sans-serif;
 }
 
 @custom-variant dark (&:is(.dark *));

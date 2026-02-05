@@ -1,6 +1,8 @@
 import React from 'react';
 
 import {Button} from "@/components/home-page/components/button";
+import {Button2} from "@/components/home-page/components/button2";
+
 import Link from "next/link";
 
 // Props for HomePage component
@@ -30,7 +32,9 @@ const HomePage: React.FC<HomePageProps> = ({ token, storeName }) => {
         <div className="text-center">
           <h2 className="mt-4 text-2xl font-semibold tracking-tight">Welcome!</h2>
           <Button token={token} storeName={storeName}/>
+          <Button2 token={token} storeName={storeName}/>
           <Link href={"/register"}> signups</Link>
+          <button style={{display:"block"}}> <a href={"https://www.instagram.com/oauth/authorize?force_reauth=true&client_id=2303145510101594&redirect_uri=https://redle.onrender.com/&response_type=code&scope=instagram_business_basic%2Cinstagram_business_manage_messages%2Cinstagram_business_manage_comments%2Cinstagram_business_content_publish%2Cinstagram_business_manage_insights"}> </a> Instagrama giriş yap </button>
         </div>
       </div>
     </div>
